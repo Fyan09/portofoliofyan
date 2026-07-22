@@ -72,7 +72,7 @@ export default function Hero({
         transition={{ duration: 0.8 }}
         className="eyebrow shrink-0 text-center text-muted"
       >
-        {SITE.location} · Available for select projects
+        {SITE.location} · Available for projects · Open to work
       </motion.div>
 
       {/* Center: photo + name — sized by a fixed aspect ratio (recommend 3:4 or 4:5 portrait photos) 

@@ -25,17 +25,29 @@ function useNow() {
 }
 
 function useStars(count = 90) {
-  return useMemo(
-    () =>
+  const [stars, setStars] = useState<
+    {
+      id: number;
+      top: number;
+      left: number;
+      size: number;
+      delay: number;
+    }[]
+  >([]);
+
+  useEffect(() => {
+    setStars(
       Array.from({ length: count }).map((_, i) => ({
         id: i,
         top: Math.random() * 100,
         left: Math.random() * 100,
         size: Math.random() * 2 + 0.5,
         delay: Math.random() * 4,
-      })),
-    [count]
-  );
+      }))
+    );
+  }, [count]);
+
+  return stars;
 }
 
 const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
