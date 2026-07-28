@@ -24,8 +24,7 @@ export default function Contact() {
   return (
     <div>
       <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-        Have a project in mind or just want to talk shop? My inbox — and my
-        WhatsApp — are open. I typically reply within a day.
+        Mari berkolaborasi dengan saya
       </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

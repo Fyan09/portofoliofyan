@@ -12,16 +12,16 @@ import Contact from "@/components/sections/Contact";
 import { usePanelController } from "@/hooks/usePanelController";
 
 const PANEL_CONTENT = {
-  about: { title: "About Me", eyebrow: "Who I Am", Component: About },
-  experience: { title: "Experience", eyebrow: "Career Path", Component: Experience },
-  skills: { title: "Skills & Tools", eyebrow: "What I Work With", Component: Skills },
-  projects: { title: "Selected Projects", eyebrow: "Recent Work", Component: Projects },
+  about: { title: "About Me", eyebrow: "", Component: About },
+  experience: { title: "Experience", eyebrow: "", Component: Experience },
+  skills: { title: "Skills & Tools", eyebrow: "", Component: Skills },
+  projects: { title: "Selected Projects", eyebrow: "", Component: Projects },
   certificates: {
     title: "Certificates",
     eyebrow: "Credentials",
     Component: Certificates,
   },
-  contact: { title: "Get In Touch", eyebrow: "Let's Talk", Component: Contact },
+  contact: { title: "Get In Touch", eyebrow: "", Component: Contact },
 } as const;
 
 export default function HomePage() {
