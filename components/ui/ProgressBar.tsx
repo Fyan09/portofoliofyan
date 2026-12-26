@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 
 interface ProgressBarProps {
   label: string;
@@ -16,12 +15,8 @@ export default function ProgressBar({ label, level, delay = 0 }: ProgressBarProp
         <span className="font-mono text-xs text-accent">{level}%</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
-        <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-accent to-ion shadow-glow"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level}%` }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 1, delay, ease: [0.22, 1, 0.36, 1] }}
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-accent to-ion" style={{ width: `${level}%` }}
         />
       </div>
     </div>

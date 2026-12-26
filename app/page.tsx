@@ -12,16 +12,16 @@ import Contact from "@/components/sections/Contact";
 import { usePanelController } from "@/hooks/usePanelController";
 
 const PANEL_CONTENT = {
-  about: { title: "About Me", eyebrow: "", Component: About },
-  experience: { title: "Experience", eyebrow: "", Component: Experience },
-  skills: { title: "Skills & Tools", eyebrow: "", Component: Skills },
-  projects: { title: "Selected Projects", eyebrow: "", Component: Projects },
+  about: { title: "Tentang Saya", eyebrow: "", Component: About },
+  experience: { title: "Pengalaman", eyebrow: "", Component: Experience },
+  skills: { title: "Keahlian & Alat", eyebrow: "", Component: Skills },
+  projects: { title: "Proyek Pilihan", eyebrow: "", Component: Projects },
   certificates: {
-    title: "Certificates",
-    eyebrow: "Credentials",
+    title: "Sertifikat",
+    eyebrow: "",
     Component: Certificates,
   },
-  contact: { title: "Get In Touch", eyebrow: "", Component: Contact },
+  contact: { title: "Hubungi Saya", eyebrow: "", Component: Contact },
 } as const;
 
 export default function HomePage() {

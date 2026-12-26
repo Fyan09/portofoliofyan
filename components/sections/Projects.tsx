@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ExternalLink, Github, Maximize2 } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
 import { ProjectItem } from "@/lib/types";
@@ -15,15 +14,10 @@ export default function Projects() {
     <>
       <div className="grid gap-6 sm:grid-cols-2">
         {PROJECTS.map((project, i) => (
-          <motion.button
+          <button
             key={project.id}
             onClick={() => setSelected(project)}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: i * 0.1 }}
-            whileHover={{ y: -6 }}
-            className="group relative overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-glass"
+            className="group relative overflow-hidden transition hover:-translate-y-1 hover:border-accent/40 rounded-2xl border border-line bg-surface text-left shadow-glass"
           >
             <div className="relative h-48 w-full overflow-hidden sm:h-56">
               <Image
@@ -55,7 +49,7 @@ export default function Projects() {
                 ))}
               </div>
             </div>
-          </motion.button>
+          </button>
         ))}
       </div>
 
@@ -92,7 +86,7 @@ export default function Projects() {
             </p>
 
             <div className="mt-5">
-              <p className="eyebrow mb-2 text-muted">Tech Stack</p>
+              <p className="eyebrow mb-2 text-muted">Teknologi</p>
               <div className="flex flex-wrap gap-2">
                 {selected.stack.map((tech) => (
                   <span
@@ -113,7 +107,7 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-ion px-5 py-2.5 text-sm font-medium text-void transition hover:opacity-90"
                 >
-                  <ExternalLink size={16} /> Live Site
+                  <ExternalLink size={16} /> Buka Website
                 </a>
               )}
               {selected.repoUrl && (
@@ -123,7 +117,7 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-5 py-2.5 text-sm font-medium text-ink/90 transition hover:bg-white/10"
                 >
-                  <Github size={16} /> Source Code
+                  <Github size={16} /> Kode Sumber
                 </a>
               )}
             </div>

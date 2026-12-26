@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { LayoutTemplate, Server, Palette, LucideIcon } from "lucide-react";
 import { SKILLS } from "@/lib/data";
 import ProgressBar from "@/components/ui/ProgressBar";
@@ -17,12 +16,8 @@ export default function Skills() {
       {SKILLS.map((group, gi) => {
         const Icon = ICON_MAP[group.icon] ?? LayoutTemplate;
         return (
-          <motion.div
+          <div
             key={group.category}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: gi * 0.12 }}
             className="glass rounded-2xl p-6"
           >
             <div className="mb-5 flex items-center gap-3">
@@ -41,7 +36,7 @@ export default function Skills() {
                 />
               ))}
             </div>
-          </motion.div>
+          </div>
         );
       })}
     </div>

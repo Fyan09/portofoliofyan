@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   MessageCircle,
   Mail,
@@ -31,16 +30,11 @@ export default function Contact() {
         {CONTACT_LINKS.map((link, i) => {
           const Icon = ICON_MAP[link.icon] ?? Mail;
           return (
-            <motion.a
+            <a
               key={link.id}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -3 }}
               className="group glass flex items-center justify-between rounded-xl p-4 transition hover:shadow-glow"
             >
               <div className="flex items-center gap-3">
@@ -56,13 +50,13 @@ export default function Contact() {
                 size={16}
                 className="text-muted opacity-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-hover:opacity-100"
               />
-            </motion.a>
+            </a>
           );
         })}
       </div>
 
       <p className="mt-8 text-xs text-muted">
-        Prefer email? Reach me directly at{" "}
+        Lebih suka email? Hubungi saya di{" "}
         <a href={`mailto:${SITE.email}`} className="text-accent hover:underline">
           {SITE.email}
         </a>

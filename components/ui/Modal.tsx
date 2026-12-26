@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 interface ModalProps {
@@ -30,33 +30,21 @@ export default function Modal({ open, onClose, children, labelledBy }: ModalProp
     };
   }, [open, onClose]);
 
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
+  if (!open) return null;
+
+  return createPortal(
+        <div
           role="dialog"
           aria-modal="true"
           aria-labelledby={labelledBy}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          className="animate-fade fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
         >
-          <motion.div
-            className="absolute inset-0 bg-void/85 backdrop-blur-sm"
+          <div
+            className="absolute inset-0 bg-void/90"
             onClick={onClose}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
           />
-          <motion.div
-            className="glass-strong relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-6 shadow-glass sm:p-8"
-            initial={{ opacity: 0, y: 32, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.99 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            style={{ willChange: "transform, opacity" }}
+          <div
+            className="animate-rise glass-strong relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-6 shadow-glass sm:p-8"
           >
             <button
               ref={closeButtonRef}
@@ -67,9 +55,8 @@ export default function Modal({ open, onClose, children, labelledBy }: ModalProp
               <X size={18} />
             </button>
             {children}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>,
+    document.body
   );
 }

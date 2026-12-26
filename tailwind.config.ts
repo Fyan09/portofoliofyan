@@ -15,12 +15,12 @@ const config: Config = {
         ink: "#E8EEF5",
         muted: "#9AA7BD",
         accent: {
-          DEFAULT: "#39FFA0",
-          soft: "rgba(57,255,160,0.15)",
+          DEFAULT: "#7AA2D6",
+          soft: "rgba(122,162,214,0.15)",
         },
         ion: {
-          DEFAULT: "#4FB6FF",
-          soft: "rgba(79,182,255,0.15)",
+          DEFAULT: "#7AA2D6",
+          soft: "rgba(122,162,214,0.15)",
         },
       },
       fontFamily: {
@@ -29,8 +29,8 @@ const config: Config = {
         mono: ["var(--font-mono)", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px rgba(57,255,160,0.25)",
-        "glow-ion": "0 0 40px rgba(79,182,255,0.25)",
+        glow: "0 0 40px rgba(122,162,214,0.25)",
+        "glow-ion": "0 0 40px rgba(122,162,214,0.25)",
         glass: "0 8px 32px rgba(0,0,0,0.45)",
       },
       backdropBlur: {

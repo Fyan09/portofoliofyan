@@ -24,32 +24,6 @@ function useNow() {
   return now;
 }
 
-function useStars(count = 90) {
-  const [stars, setStars] = useState<
-    {
-      id: number;
-      top: number;
-      left: number;
-      size: number;
-      delay: number;
-    }[]
-  >([]);
-
-  useEffect(() => {
-    setStars(
-      Array.from({ length: count }).map((_, i) => ({
-        id: i,
-        top: Math.random() * 100,
-        left: Math.random() * 100,
-        size: Math.random() * 2 + 0.5,
-        delay: Math.random() * 4,
-      }))
-    );
-  }, [count]);
-
-  return stars;
-}
-
 const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const MONTHS = [
   "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -58,7 +32,6 @@ const MONTHS = [
 
 export default function GalaxyClock() {
   const now = useNow();
-  const stars = useStars(90);
 
   const pad = (n: number) => String(n).padStart(2, "0");
   const timeStr = now
@@ -71,22 +44,6 @@ export default function GalaxyClock() {
   return (
     <div className="gc-wrap">
       <div className="gc-spin">
-        <div className="gc-nebula n1" />
-        <div className="gc-nebula n2" />
-        <div className="gc-nebula n3" />
-        {stars.map((s) => (
-          <div
-            key={s.id}
-            className="gc-star"
-            style={{
-              top: `${s.top}%`,
-              left: `${s.left}%`,
-              width: s.size,
-              height: s.size,
-              animationDelay: `${s.delay}s`,
-            }}
-          />
-        ))}
       </div>
 
       <div className="gc-orbit gc-orbit-1">
@@ -101,7 +58,7 @@ export default function GalaxyClock() {
         <div className="gc-date">{dateStr}</div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .gc-wrap {
           position: absolute;
           inset: 0;
@@ -115,33 +72,12 @@ export default function GalaxyClock() {
           aspect-ratio: 1 / 1;
           border-radius: 50%;
           overflow: hidden;
-          background: radial-gradient(circle at center, #070b16 0%, #010103 72%);
-          animation: gc-spin 50s linear infinite;
+          background: radial-gradient(ellipse at 30% 30%, rgba(109,91,255,.45), transparent 55%), radial-gradient(ellipse at 72% 68%, rgba(47,214,255,.35), transparent 55%), #04060f;
           box-shadow: 0 0 60px 10px rgba(70, 160, 255, 0.15);
         }
         @keyframes gc-spin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
-        }
-        .gc-nebula {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(16px);
-          opacity: 0.6;
-          mix-blend-mode: screen;
-        }
-        .n1 { width: 70%; height: 40%; top: 14%; left: 8%; background: linear-gradient(120deg,#6d5bff,#2fd6ff); transform: rotate(-20deg); }
-        .n2 { width: 55%; height: 30%; bottom: 10%; right: 6%; background: linear-gradient(120deg,#b45bff,#4b8bff); transform: rotate(25deg); }
-        .n3 { width: 42%; height: 55%; top: 18%; right: 12%; background: linear-gradient(160deg,#2fe6d0,#3a5bff); transform: rotate(60deg); }
-        .gc-star {
-          position: absolute;
-          background: #fff;
-          border-radius: 50%;
-          animation: gc-twinkle 3s ease-in-out infinite;
-        }
-        @keyframes gc-twinkle {
-          0%, 100% { opacity: 0.25; }
-          50% { opacity: 1; }
         }
         .gc-orbit {
           position: absolute;
@@ -179,11 +115,10 @@ export default function GalaxyClock() {
           box-shadow:
             0 0 25px rgba(80, 220, 255, 0.45),
             inset 0 0 25px rgba(80, 220, 255, 0.25);
-          backdrop-filter: blur(2px);
         }
         .gc-time {
-          font-family: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
-          font-size: clamp(20px, 6vw, 30px);
+          font-family: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+          font-size: clamp(16px, 3.2vh, 26px);
           font-weight: 700;
           letter-spacing: 1px;
           color: #d9f7ff;
@@ -196,7 +131,7 @@ export default function GalaxyClock() {
           color: rgba(180, 230, 255, 0.75);
           text-transform: uppercase;
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }
