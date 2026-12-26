@@ -62,7 +62,7 @@ export default function Hero({
     <section
       id="home"
       aria-label="Introduction"
-      className="relative flex h-[100svh] w-full flex-col items-center justify-between overflow-hidden px-4 pb-3 pt-6 sm:pb-4 sm:pt-8"
+      className="relative flex h-[100svh] w-full flex-col items-center justify-center gap-6 overflow-hidden px-4 pb-3 pt-6 sm:pb-4 sm:pt-8"
     >
       {/* Space background */}
       <div className="absolute inset-0 -z-10">
@@ -78,7 +78,7 @@ export default function Hero({
 
       {/* Center: photo + name — sized by a fixed aspect ratio (recommend 3:4 or 4:5 portrait photos) 
           so enlarging is predictable, no floating motion, image stays still. */}
-      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-1">
+      <div className="relative flex min-h-0 flex-col items-center justify-center gap-1">
         <div
           className="relative aspect-[3/4] h-[36vh] max-h-[420px] w-auto sm:h-[42vh] sm:max-h-[480px] md:h-[46vh] md:max-h-[560px]"
         >
